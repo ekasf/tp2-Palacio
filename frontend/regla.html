@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Veterinaria — Costo de consulta</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Veterinaria San Francisco</h1>
+        <nav>
+            <a href="index.html">Mascotas y dueños</a>
+            <a href="regla.html" class="activo">Costo de consulta</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Costo de consulta</h2>
+            <p class="ayuda">El costo depende de la especie de la mascota.</p>
+
+            <div class="fila-selects">
+                <div>
+                    <label for="selectVeterinario">Veterinario</label>
+                    <select id="selectVeterinario"></select>
+                </div>
+                <div>
+                    <label for="selectMascota">Mascota</label>
+                    <select id="selectMascota"></select>
+                </div>
+                <button id="btnCalcular">Calcular</button>
+            </div>
+
+            <p id="resultadoConsulta" class="resultado"></p>
+        </section>
+
+        <section>
+            <h2>Resumen de mascotas</h2>
+            <div class="panel-resumen" id="panelResumen">
+                <p>Cargando...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="regla.js"></script>
+</body>
+</html>

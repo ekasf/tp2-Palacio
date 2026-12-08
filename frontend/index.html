@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Veterinaria — Gestión</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Veterinaria San Francisco</h1>
+        <nav>
+            <a href="index.html" class="activo">Mascotas y dueños</a>
+            <a href="regla.html">Costo de consulta</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Mascotas</h2>
+            <div class="filtros">
+                <input type="text" id="buscarMascota" placeholder="Buscar por nombre...">
+                <select id="filtroEspecie">
+                    <option value="">Todas las especies</option>
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="exotico">Exótico</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Especie</th><th>Edad</th>
+                        <th>Dueño</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMascotas">
+                    <tr><td colspan="6">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2 id="tituloForm">Alta de mascota</h2>
+            <form id="formMascota" novalidate>
+                <input type="hidden" id="mascota_id" name="mascota_id" value="">
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre">
+
+                <label for="especie">Especie</label>
+                <select id="especie" name="especie">
+                    <option value="">— Elegir —</option>
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="exotico">Exótico</option>
+                </select>
+
+                <label for="edad">Edad (0 a 30)</label>
+                <input type="number" id="edad" name="edad" min="0" max="30">
+
+                <label for="dueno_id">Dueño</label>
+                <select id="dueno_id" name="dueno_id"></select>
+
+                <div class="acciones-form">
+                    <button type="submit" id="btnGuardar">Registrar</button>
+                    <button type="button" id="btnCancelar" class="secundario oculto">Cancelar edición</button>
+                </div>
+                <p id="mensajeForm" class="mensaje"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Dueños</h2>
+            <div class="filtros">
+                <input type="text" id="buscarDueno" placeholder="Buscar por apellido...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Apellido</th>
+                        <th>Email</th><th>Teléfono</th><th>Dirección</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaDuenos">
+                    <tr><td colspan="6">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
